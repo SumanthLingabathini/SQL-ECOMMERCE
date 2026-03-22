@@ -1,0 +1,15 @@
+INSERT INTO customers (name, email, city) VALUES
+('John Doe', 'john@gmail.com', 'New York'),
+('Alice Smith', 'alice@gmail.com', 'Chicago'),
+('Bob Lee', 'bob@gmail.com', 'San Francisco');
+
+INSERT INTO products (product_name, price) VALUES
+('Laptop', 800),
+('Phone', 500),
+('Headphones', 100);
+
+INSERT INTO orders (customer_id, product_id, quantity, order_date) VALUES
+(1, 1, 1, '2024-01-10'),
+(2, 2, 2, '2024-01-11'),
+(3, 3, 3, '2024-01-12'),
+(1, 2, 1, '2024-01-13');

@@ -1,0 +1,24 @@
+-- View all orders with details
+SELECT c.name, p.product_name, o.quantity, o.order_date
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN products p ON o.product_id = p.product_id;
+SELECT c.name, SUM(p.price * o.quantity) AS total_spent
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN products p ON o.product_id = p.product_id
+GROUP BY c.name
+ORDER BY total_spent DESC;
+SELECT DATE_TRUNC('month', order_date) AS month,
+       SUM(p.price * o.quantity) AS revenue
+FROM orders o
+JOIN products p ON o.product_id = p.product_id
+GROUP BY month
+ORDER BY month;
+SELECT p.product_name,
+       COUNT(o.order_id) AS total_orders,
+       SUM(o.quantity) AS total_quantity
+FROM orders o
+JOIN products p ON o.product_id = p.product_id
+GROUP BY p.product_name
+ORDER BY total_quantity DESC;
